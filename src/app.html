@@ -82,21 +82,26 @@ input,select{width:100%;background:#0b0b12;border:1px solid #2a2a3a;color:var(--
 #modal h3{margin:0 0 8px;font-family:var(--disp);font-weight:900;font-size:24px;text-transform:uppercase;color:var(--g)}
 @media (max-height:700px){.banner{height:80px}.score .n{font-size:46px}#hex{width:min(54vw,230px)}}
 
-#splash{position:fixed;inset:0;z-index:100;background:#000;overflow:hidden;touch-action:pan-y;transition:opacity .5s}
-#splash.out{opacity:0;pointer-events:none}
-#splash .grid{position:absolute;inset:0;background:repeating-linear-gradient(0deg,#ffffff05 0 2px,transparent 2px 4px)}
-#splash .ttl{position:absolute;top:26%;left:0;right:0;text-align:center;font-family:var(--disp);font-weight:900;letter-spacing:6px}
+#splash{position:fixed;inset:0;z-index:100;touch-action:pan-y;--p:0}
+#splash.out{display:none}
+#splash:not(.mv) .w{filter:none}
+#splash .w{position:absolute;inset:0;will-change:transform}
+#splash .wl{transform:translateX(calc(var(--p)*-56%));filter:drop-shadow(3px 0 0 #3dff7a) drop-shadow(8px 0 14px #3dff7a99)}
+#splash .wr{transform:translateX(calc(var(--p)*56%));filter:drop-shadow(-3px 0 0 #ff2d55) drop-shadow(-8px 0 14px #ff2d5599)}
+#splash .pn{position:absolute;inset:0;background:#000;overflow:hidden}
+#splash .pl{clip-path:polygon(0 0,50% 0,44% 9%,55% 18%,46% 27%,54% 36%,45% 45%,56% 54%,47% 63%,55% 72%,44% 81%,53% 90%,48% 100%,0 100%)}
+#splash .pr{clip-path:polygon(50% 0,100% 0,100% 100%,48% 100%,53% 90%,44% 81%,55% 72%,47% 63%,56% 54%,45% 45%,54% 36%,46% 27%,55% 18%,44% 9%)}
+#splash .ch0{position:absolute;inset:0;background:url(/hero.jpg) 57% 0/230% auto no-repeat;opacity:calc(var(--p)*1.6);filter:blur(calc((1 - var(--p))*6px))}
+#splash .ch0:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,#000 72%)}
+#splash .grid{position:absolute;inset:0;background:repeating-linear-gradient(0deg,#ffffff06 0 2px,transparent 2px 4px)}
+#splash .ttl{position:absolute;top:26%;left:0;right:0;text-align:center;font-family:var(--disp);font-weight:900;letter-spacing:6px;opacity:calc(1 - var(--p)*1.4)}
 #splash .ttl b{display:block;font-size:30px;color:#2a2c34}#splash .ttl span{display:block;font-size:19px;color:#1f6b3a;letter-spacing:8px;margin-top:8px}
-#splash .hint{position:absolute;bottom:20%;left:0;right:0;text-align:center;font-family:var(--disp);font-weight:800;font-size:15px;letter-spacing:3px;text-shadow:0 0 14px #3dff7a99}
+#splash .hint{position:absolute;bottom:20%;left:0;right:0;text-align:center;font-family:var(--disp);font-weight:800;font-size:15px;letter-spacing:3px;text-shadow:0 0 14px #3dff7a99;opacity:calc(1 - var(--p)*2)}
 #splash .ch{display:flex;justify-content:center;gap:2px;margin-bottom:14px;animation:nudge 1.2s ease-in-out infinite}
 #splash .ch svg{width:34px;height:44px}
 @keyframes nudge{50%{transform:translateX(-14px)}}
-#splash .lay{position:absolute;inset:0;pointer-events:none;clip-path:polygon(100% 0,100% 0,100% 100%,100% 100%)}
-#splash .l1{background:var(--r)}#splash .l2{background:var(--g)}
-#splash .l3{background:#000 url(/hero.jpg) 57% 0/230% auto no-repeat}
-#splash .l3:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,#000 70%)}
-#splash .l3 .nm{position:absolute;left:0;right:0;bottom:16%;text-align:center;font-family:var(--disp);font-weight:900;font-size:26px;z-index:2}
-#splash .l3 .nm i{color:var(--r);font-style:normal;text-shadow:0 0 18px #ff2d5599}
+#splash .nm{position:absolute;left:0;right:0;bottom:16%;text-align:center;font-family:var(--disp);font-weight:900;font-size:26px;opacity:calc(var(--p)*1.6)}
+#splash .nm i{color:var(--r);font-style:normal;text-shadow:0 0 18px #ff2d5599}
 </style>
 </head>
 <body>
@@ -114,9 +119,7 @@ input,select{width:100%;background:#0b0b12;border:1px solid #2a2a3a;color:var(--
     <button data-t="me"><svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4.4 0-8 2.2-8 5v3h16v-3c0-2.8-3.6-5-8-5z"/></svg>Профиль</button>
   </nav>
 </div>
-<div id="splash"><div class="grid"></div><div class="ttl"><b>ADVERTISING</b><span>PLATFORM</span></div>
-  <div class="hint"><div class="ch"><svg viewBox="0 0 24 32"><path d="M18 2 6 16l12 14" fill="none" stroke="#3dff7a" stroke-width="4"/></svg><svg viewBox="0 0 24 32"><path d="M18 2 6 16l12 14" fill="none" stroke="#c8ff3d" stroke-width="4"/></svg><svg viewBox="0 0 24 32"><path d="M18 2 6 16l12 14" fill="none" stroke="#ff2d55" stroke-width="4"/></svg></div>ЛИСТАЙ ВЛЕВО</div>
-  <div class="lay l1"></div><div class="lay l2"></div><div class="lay l3"><div class="nm"><i>AD</i> PLATFORM</div></div></div>
+<div id="splash"><div class="w wl"><div class="pn pl"><div class="ch0"></div><div class="grid"></div><div class="ttl"><b>ADVERTISING</b><span>PLATFORM</span></div><div class="nm"><i>AD</i> PLATFORM</div><div class="hint"><div class="ch"><svg viewBox="0 0 24 32"><path d="M18 2 6 16l12 14" fill="none" stroke="#3dff7a" stroke-width="4"/></svg><svg viewBox="0 0 24 32"><path d="M18 2 6 16l12 14" fill="none" stroke="#c8ff3d" stroke-width="4"/></svg><svg viewBox="0 0 24 32"><path d="M18 2 6 16l12 14" fill="none" stroke="#ff2d55" stroke-width="4"/></svg></div>ЛИСТАЙ ВЛЕВО</div></div></div><div class="w wr"><div class="pn pr"><div class="ch0"></div><div class="grid"></div><div class="ttl"><b>ADVERTISING</b><span>PLATFORM</span></div><div class="nm"><i>AD</i> PLATFORM</div><div class="hint"><div class="ch"><svg viewBox="0 0 24 32"><path d="M18 2 6 16l12 14" fill="none" stroke="#3dff7a" stroke-width="4"/></svg><svg viewBox="0 0 24 32"><path d="M18 2 6 16l12 14" fill="none" stroke="#c8ff3d" stroke-width="4"/></svg><svg viewBox="0 0 24 32"><path d="M18 2 6 16l12 14" fill="none" stroke="#ff2d55" stroke-width="4"/></svg></div>ЛИСТАЙ ВЛЕВО</div></div></div></div>
 <div id="toast"></div>
 <div id="modal"><div class="box"><h3 id="mt"></h3><div id="mb" class="sub" style="font-size:16px;margin-bottom:16px"></div><button class="btn" onclick="document.getElementById('modal').classList.remove('show')">Супер!</button></div></div>
 <script>
@@ -307,22 +310,21 @@ async function go(t) { await flush(); tab = t; document.querySelectorAll("nav bu
 document.querySelectorAll("nav button").forEach((b) => (b.onclick = () => go(b.dataset.t)));
 document.addEventListener("visibilitychange", () => { if (document.hidden) flush(); });
 
-// ── заставка «листай влево» ──
+// ── заставка «листай влево»: экран раскалывается по рваной трещине ──
 (function () {
-  const sp = $("#splash"), L = [".l1", ".l2", ".l3"].map((q) => sp.querySelector(q)); let x0 = null, busy = false;
-  const poly = (p) => { // рваный край справа налево
-    const e = 100 - p * 125, pts = ["100% 0"]; for (let i = 0; i <= 12; i++) pts.push((e + (i % 2 ? 7 : -3) + (i * 37 % 5)).toFixed(1) + "% " + (i * 100 / 12).toFixed(1) + "%"); pts.push("100% 100%"); return "polygon(" + pts.join(",") + ")";
-  };
-  function reveal() {
-    if (busy) return; busy = true; const t0 = performance.now();
-    (function f(t) { const k = Math.min(1, (t - t0) / 650), ease = 1 - Math.pow(1 - k, 3);
-      L[0].style.clipPath = poly(ease); L[1].style.clipPath = poly(Math.max(0, ease - .06)); L[2].style.clipPath = poly(Math.max(0, ease - .12));
-      if (k < 1) requestAnimationFrame(f); else { L[2].style.clipPath = "none"; setTimeout(() => { sp.classList.add("out"); setTimeout(() => sp.remove(), 600); }, 900); } })(t0);
+  const sp = $("#splash"); let x0 = null, p = 0, anim = 0;
+  const set = (v) => { p = Math.max(0, Math.min(1, v)); sp.style.setProperty("--p", p); sp.classList.toggle("mv", p > 0.01); };
+  function to(target, done) {
+    cancelAnimationFrame(anim); const from = p, t0 = performance.now(), dur = 520;
+    (function f(t) { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); set(from + (target - from) * e);
+      if (k < 1) anim = requestAnimationFrame(f); else if (done) done(); })(t0);
   }
-  sp.addEventListener("touchstart", (e) => (x0 = e.touches[0].clientX), { passive: true });
-  sp.addEventListener("touchmove", (e) => { if (x0 !== null && x0 - e.touches[0].clientX > 50) { x0 = null; reveal(); } }, { passive: true });
-  sp.addEventListener("mousedown", (e) => (x0 = e.clientX)); sp.addEventListener("mouseup", (e) => { if (x0 !== null && (x0 - e.clientX > 50 || Math.abs(x0 - e.clientX) < 5)) reveal(); x0 = null; });
-  sp.addEventListener("click", () => { setTimeout(reveal, 0); });
+  const open = () => to(1, () => { sp.classList.add("out"); setTimeout(() => sp.remove(), 50); });
+  sp.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; cancelAnimationFrame(anim); }, { passive: true });
+  sp.addEventListener("touchmove", (e) => { if (x0 !== null) set((x0 - e.touches[0].clientX) / (innerWidth * .55)); }, { passive: true });
+  const end = () => { if (x0 === null) return; x0 = null; p > .3 ? open() : (p > 0 ? to(0) : open()); };
+  sp.addEventListener("touchend", end); sp.addEventListener("touchcancel", () => { x0 = null; to(0); });
+  sp.addEventListener("mousedown", (e) => (x0 = e.clientX)); sp.addEventListener("mousemove", (e) => { if (x0 !== null && e.buttons) set((x0 - e.clientX) / (innerWidth * .55)); }); sp.addEventListener("mouseup", end);
 })();
 (async () => {
   try { const j = await api("/api/state"); setMe(j.me); afterAction(j); render(); }
