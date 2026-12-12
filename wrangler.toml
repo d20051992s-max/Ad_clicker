@@ -8,8 +8,7 @@ keep_vars = true
 BOT_USERNAME = "ADVERTISING_PLATFORM_GAME"
 ADMIN_IDS = "7743457534"
 
-# D1 создаётся в аккаунте Cloudflare; сюда подставляется его id.
+# D1 создаётся автоматически при деплое (имя ниже).
 [[d1_databases]]
 binding = "DB"
 database_name = "ad-clicker-db"
-database_id = "1ec60a04-1ffa-46c3-b401-9acb551942d9"
