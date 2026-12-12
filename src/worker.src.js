@@ -3,6 +3,7 @@
 const HTML = /*__HTML__*/ "";
 const HERO_B64 = /*__HERO__*/ "";
 const FACE_B64 = /*__FACE__*/ "";
+const CHAR_B64 = /*__CHAR__*/ "";
 
 // ───────────────────────── Настройки игры ─────────────────────────
 const TAP = { base: 200, g: 2.0, max: 15 }; // сила тапа: +1 монета за уровень
@@ -429,8 +430,8 @@ export default {
     try {
       if (request.method === "GET" && (path === "/" || path === "/index.html"))
         return new Response(HTML, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
-      if (request.method === "GET" && (path === "/hero.jpg" || path === "/face.jpg")) {
-        const bin = Uint8Array.from(atob(path === "/face.jpg" ? FACE_B64 : HERO_B64), (c) => c.charCodeAt(0));
+      if (request.method === "GET" && (path === "/hero.jpg" || path === "/face.jpg" || path === "/char.jpg")) {
+        const bin = Uint8Array.from(atob(path === "/face.jpg" ? FACE_B64 : path === "/char.jpg" ? CHAR_B64 : HERO_B64), (c) => c.charCodeAt(0));
         return new Response(bin, { headers: { "content-type": "image/jpeg", "cache-control": "public, max-age=86400" } });
       }
       if (request.method === "GET" && path === "/setup") return await handleSetup(env, url.origin);

@@ -93,9 +93,10 @@ input,select{width:100%;background:#0b0b12;border:1px solid #2a2a3a;color:var(--
 #splash .wl{transform:translateX(calc(var(--p)*-56%));filter:drop-shadow(3px 0 0 #3dff7a) drop-shadow(8px 0 14px #3dff7a99)}
 #splash .wr{transform:translateX(calc(var(--p)*56%));filter:drop-shadow(-3px 0 0 #ff2d55) drop-shadow(-8px 0 14px #ff2d5599)}
 #splash .pn{position:absolute;inset:0;background:#000;overflow:hidden}
+#splash:not(.mv) .ch0{visibility:hidden}
 #splash .pl{clip-path:polygon(0 0,50% 0,44% 9%,55% 18%,46% 27%,54% 36%,45% 45%,56% 54%,47% 63%,55% 72%,44% 81%,53% 90%,48% 100%,0 100%)}
 #splash .pr{clip-path:polygon(50% 0,100% 0,100% 100%,48% 100%,53% 90%,44% 81%,55% 72%,47% 63%,56% 54%,45% 45%,54% 36%,46% 27%,55% 18%,44% 9%)}
-#splash .ch0{position:absolute;inset:0;background:url(/hero.jpg) 57% 0/230% auto no-repeat;opacity:calc(var(--p)*1.6);filter:blur(calc((1 - var(--p))*6px))}
+#splash .ch0{position:absolute;inset:0;z-index:0;background:#000 url(/char.jpg) 50% 0/auto 78% no-repeat;transform:scale(calc(1.12 - var(--p)*.12));transform-origin:50% 25%;transition:opacity .5s}
 #splash .ch0:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,#000 72%)}
 #splash .grid{position:absolute;inset:0;background:repeating-linear-gradient(0deg,#ffffff06 0 2px,transparent 2px 4px)}
 #splash .ttl{position:absolute;top:26%;left:0;right:0;text-align:center;font-family:var(--disp);font-weight:900;letter-spacing:6px;opacity:calc(1 - var(--p)*1.4)}
@@ -104,7 +105,9 @@ input,select{width:100%;background:#0b0b12;border:1px solid #2a2a3a;color:var(--
 #splash .ch{display:flex;justify-content:center;gap:2px;margin-bottom:14px;animation:nudge 1.2s ease-in-out infinite}
 #splash .ch svg{width:34px;height:44px}
 @keyframes nudge{50%{transform:translateX(-14px)}}
-#splash .nm{position:absolute;left:0;right:0;bottom:16%;text-align:center;font-family:var(--disp);font-weight:900;font-size:26px;opacity:calc(var(--p)*1.6)}
+#splash .nm{position:absolute;left:0;right:0;bottom:16%;text-align:center;font-family:var(--disp);font-weight:900;font-size:26px;z-index:3}
+#splash.fade .ch0{opacity:0}
+#splash .w{z-index:1}
 #splash .nm i{color:var(--r);font-style:normal;text-shadow:0 0 18px #ff2d5599}
 </style>
 </head>
@@ -123,7 +126,7 @@ input,select{width:100%;background:#0b0b12;border:1px solid #2a2a3a;color:var(--
     <button data-t="me"><svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4.4 0-8 2.2-8 5v3h16v-3c0-2.8-3.6-5-8-5z"/></svg>Профиль</button>
   </nav>
 </div>
-<div id="splash"><div class="w wl"><div class="pn pl"><div class="ch0"></div><div class="grid"></div><div class="ttl"><b>ADVERTISING</b><span>PLATFORM</span></div><div class="nm"><i>AD</i> PLATFORM</div><div class="hint"><div class="ch"><svg viewBox="0 0 24 32"><path d="M18 2 6 16l12 14" fill="none" stroke="#3dff7a" stroke-width="4"/></svg><svg viewBox="0 0 24 32"><path d="M18 2 6 16l12 14" fill="none" stroke="#c8ff3d" stroke-width="4"/></svg><svg viewBox="0 0 24 32"><path d="M18 2 6 16l12 14" fill="none" stroke="#ff2d55" stroke-width="4"/></svg></div>ЛИСТАЙ ВЛЕВО</div></div></div><div class="w wr"><div class="pn pr"><div class="ch0"></div><div class="grid"></div><div class="ttl"><b>ADVERTISING</b><span>PLATFORM</span></div><div class="nm"><i>AD</i> PLATFORM</div><div class="hint"><div class="ch"><svg viewBox="0 0 24 32"><path d="M18 2 6 16l12 14" fill="none" stroke="#3dff7a" stroke-width="4"/></svg><svg viewBox="0 0 24 32"><path d="M18 2 6 16l12 14" fill="none" stroke="#c8ff3d" stroke-width="4"/></svg><svg viewBox="0 0 24 32"><path d="M18 2 6 16l12 14" fill="none" stroke="#ff2d55" stroke-width="4"/></svg></div>ЛИСТАЙ ВЛЕВО</div></div></div></div>
+<div id="splash"><div class="ch0"><div class="nm"><i>AD</i> PLATFORM</div></div><div class="w wl"><div class="pn pl"><div class="grid"></div><div class="ttl"><b>ADVERTISING</b><span>PLATFORM</span></div><div class="hint"><div class="ch"><svg viewBox="0 0 24 32"><path d="M18 2 6 16l12 14" fill="none" stroke="#3dff7a" stroke-width="4"/></svg><svg viewBox="0 0 24 32"><path d="M18 2 6 16l12 14" fill="none" stroke="#c8ff3d" stroke-width="4"/></svg><svg viewBox="0 0 24 32"><path d="M18 2 6 16l12 14" fill="none" stroke="#ff2d55" stroke-width="4"/></svg></div>ЛИСТАЙ ВЛЕВО</div></div></div><div class="w wr"><div class="pn pr"><div class="grid"></div><div class="ttl"><b>ADVERTISING</b><span>PLATFORM</span></div><div class="hint"><div class="ch"><svg viewBox="0 0 24 32"><path d="M18 2 6 16l12 14" fill="none" stroke="#3dff7a" stroke-width="4"/></svg><svg viewBox="0 0 24 32"><path d="M18 2 6 16l12 14" fill="none" stroke="#c8ff3d" stroke-width="4"/></svg><svg viewBox="0 0 24 32"><path d="M18 2 6 16l12 14" fill="none" stroke="#ff2d55" stroke-width="4"/></svg></div>ЛИСТАЙ ВЛЕВО</div></div></div></div>
 <div id="toast"></div>
 <div id="modal"><div class="box"><h3 id="mt"></h3><div id="mb" class="sub" style="font-size:16px;margin-bottom:16px"></div><button class="btn" onclick="document.getElementById('modal').classList.remove('show')">Супер!</button></div></div>
 <script>
@@ -323,7 +326,7 @@ document.addEventListener("visibilitychange", () => { if (document.hidden) flush
     (function f(t) { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); set(from + (target - from) * e);
       if (k < 1) anim = requestAnimationFrame(f); else if (done) done(); })(t0);
   }
-  const open = () => to(1, () => { sp.classList.add("out"); setTimeout(() => sp.remove(), 50); });
+  const open = () => to(1, () => setTimeout(() => { sp.classList.add("fade"); setTimeout(() => sp.remove(), 520); }, 900));
   sp.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; cancelAnimationFrame(anim); }, { passive: true });
   sp.addEventListener("touchmove", (e) => { if (x0 !== null) set((x0 - e.touches[0].clientX) / (innerWidth * .55)); }, { passive: true });
   const end = () => { if (x0 === null) return; x0 = null; p > .3 ? open() : (p > 0 ? to(0) : open()); };
