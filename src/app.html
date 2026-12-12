@@ -29,7 +29,7 @@ nav button svg{width:30px;height:30px;fill:currentColor}
 nav button.on{color:var(--g)}
 nav .mid{margin-top:-34px}
 nav .mid .hx{width:70px;height:80px;display:block;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:conic-gradient(from var(--a),#7a3cff,#ff2d55,#3dff7a,#7a3cff);animation:spin 6s linear infinite;position:relative}
-nav .mid .hx:after{content:"";position:absolute;inset:4px;clip-path:inherit;background:#000 url(/face.jpg) center/cover}
+nav .mid .hx:after{content:"";position:absolute;inset:4px;clip-path:inherit;background:linear-gradient(180deg,#ffffff40,#ffffff00 40%),#000 url(/face.jpg) center/cover}
 @keyframes spin{to{--a:360deg}}
 /* titles / cards */
 h2{margin:2px 0 14px;font-family:var(--disp);font-weight:900;font-size:25px;line-height:1.15;text-transform:uppercase}
@@ -69,8 +69,10 @@ input,select{width:100%;background:#0b0b12;border:1px solid #2a2a3a;color:var(--
 .score .u{font-family:var(--disp);font-weight:800;font-size:13px;letter-spacing:3px;color:var(--mut)}
 .score .l{font-size:13px;color:var(--mut);margin-top:3px}
 .hexwrap{position:relative;display:flex;justify-content:center;margin:8px 0 10px}
-#hex{width:min(56vw,236px);aspect-ratio:.866;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:conic-gradient(from var(--a),#7a3cff,#ff2d55,#3dff7a,#7a3cff);animation:spin 6s linear infinite;position:relative;border:0;padding:0;transition:transform .08s;filter:drop-shadow(0 0 20px #7a3cff66)}
-#hex:after{content:"";position:absolute;inset:3.8%;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:#000 url(/face.jpg) center/cover}
+#hex{width:min(56vw,236px);aspect-ratio:.866;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:conic-gradient(from var(--a),#7a3cff,#ff2d55,#3dff7a,#7a3cff);animation:spin 6s linear infinite;position:relative;border:0;padding:0;transition:transform .08s;filter:drop-shadow(0 0 22px #7a3cff88) saturate(1.1)}
+#hex:before{content:"";position:absolute;inset:3.8%;z-index:2;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:linear-gradient(115deg,transparent 30%,#ffffff55 45%,#ffffff12 52%,transparent 60%) 0 0/250% 100%,linear-gradient(180deg,#ffffff38 0,#ffffff00 38%,#00000000 70%,#00000055 100%);animation:shine 3.6s ease-in-out infinite;pointer-events:none}
+@keyframes shine{0%,35%{background-position:130% 0,0 0}75%,100%{background-position:-60% 0,0 0}}
+#hex:after{content:"";position:absolute;z-index:1;inset:3.8%;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:#000 url(/face.jpg) center/cover}
 .float{position:absolute;font-family:var(--disp);font-weight:900;font-size:26px;color:#fff;pointer-events:none;animation:fl .8s ease-out forwards;text-shadow:0 2px 8px #000,0 0 14px var(--g);z-index:5}
 @keyframes fl{to{transform:translateY(-100px);opacity:0}}
 .mini{display:flex;gap:8px;margin-top:12px}.mini .btn{flex:1;padding:12px 6px;font-size:11px}
@@ -85,6 +87,8 @@ input,select{width:100%;background:#0b0b12;border:1px solid #2a2a3a;color:var(--
 #splash{position:fixed;inset:0;z-index:100;touch-action:pan-y;--p:0}
 #splash.out{display:none}
 #splash:not(.mv) .w{filter:none}
+#splash:not(.mv) .wr{display:none}
+#splash:not(.mv) .pl{clip-path:none}
 #splash .w{position:absolute;inset:0;will-change:transform}
 #splash .wl{transform:translateX(calc(var(--p)*-56%));filter:drop-shadow(3px 0 0 #3dff7a) drop-shadow(8px 0 14px #3dff7a99)}
 #splash .wr{transform:translateX(calc(var(--p)*56%));filter:drop-shadow(-3px 0 0 #ff2d55) drop-shadow(-8px 0 14px #ff2d5599)}
