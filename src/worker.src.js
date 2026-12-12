@@ -391,8 +391,21 @@ async function tgCall(env, method, body) {
   const r = await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/${method}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body), signal: AbortSignal.timeout(10000) });
   return r.json();
 }
+// Секрет вебхука выводится из токена бота — отдельный секрет заводить не нужно.
+async function webhookSecret(env) {
+  if (!env.BOT_TOKEN) return null;
+  return hex(new Uint8Array(await crypto.subtle.digest("SHA-256", enc.encode(env.BOT_TOKEN + ":webhook"))));
+}
+async function handleSetup(env, origin) {
+  if (!env.BOT_TOKEN) return new Response("Не задан секрет BOT_TOKEN в Cloudflare (Settings → Variables and Secrets).", { status: 500, headers: { "content-type": "text/plain; charset=utf-8" } });
+  const a = await tgCall(env, "setWebhook", { url: origin + "/webhook", secret_token: await webhookSecret(env), allowed_updates: ["message"] });
+  const b = await tgCall(env, "setChatMenuButton", { menu_button: { type: "web_app", text: "Играть", web_app: { url: origin + "/" } } });
+  const ok = a.ok && b.ok;
+  return new Response(ok ? "Готово ✅ Бот подключён. Откройте бота в Telegram и нажмите /start." : "Не получилось: " + JSON.stringify({ webhook: a.description, menu: b.description }), { status: ok ? 200 : 502, headers: { "content-type": "text/plain; charset=utf-8" } });
+}
 async function handleWebhook(request, env, origin) {
-  if (!env.WEBHOOK_SECRET || request.headers.get("x-telegram-bot-api-secret-token") !== env.WEBHOOK_SECRET) return new Response("forbidden", { status: 403 });
+  const sec = await webhookSecret(env);
+  if (!sec || request.headers.get("x-telegram-bot-api-secret-token") !== sec) return new Response("forbidden", { status: 403 });
   const upd = await request.json().catch(() => null);
   const m = upd && upd.message;
   if (m && m.text && m.text.startsWith("/start")) {
@@ -420,13 +433,14 @@ export default {
         const bin = Uint8Array.from(atob(path === "/face.jpg" ? FACE_B64 : HERO_B64), (c) => c.charCodeAt(0));
         return new Response(bin, { headers: { "content-type": "image/jpeg", "cache-control": "public, max-age=86400" } });
       }
+      if (request.method === "GET" && path === "/setup") return await handleSetup(env, url.origin);
       if (request.method === "GET" && path === "/api/health") return json({ ok: true });
       if (request.method === "POST" && path === "/webhook") return await handleWebhook(request, env, url.origin);
       if (request.method === "POST" && path === "/api/admin/webhook") {
         await ensureSchema(env);
         const { user } = await authenticate(request, env);
         if (!adminIds(env).includes(user.id)) bad(403, "Только для админа");
-        const r = await tgCall(env, "setWebhook", { url: url.origin + "/webhook", secret_token: env.WEBHOOK_SECRET, allowed_updates: ["message"] });
+        const r = await tgCall(env, "setWebhook", { url: url.origin + "/webhook", secret_token: await webhookSecret(env), allowed_updates: ["message"] });
         return json({ ok: !!r.ok, result: r });
       }
       if (request.method === "POST" && path.startsWith("/api/")) {

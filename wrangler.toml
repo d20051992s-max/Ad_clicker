@@ -4,6 +4,10 @@ compatibility_date = "2025-01-01"
 no_bundle = true
 keep_vars = true
 
+[vars]
+BOT_USERNAME = "ADVERTISING_PLATFORM_GAME"
+ADMIN_IDS = "7743457534"
+
 # D1 создаётся в аккаунте Cloudflare; сюда подставляется его id.
 [[d1_databases]]
 binding = "DB"

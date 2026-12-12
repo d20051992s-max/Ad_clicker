@@ -1,8 +1,9 @@
 import worker from "../worker.js";
 import { fakeD1, initData } from "./harness.mjs";
+import crypto from "node:crypto";
 import assert from "node:assert/strict";
 const TOKEN = "123:TEST";
-const env = { DB: fakeD1(), BOT_TOKEN: TOKEN, ADMIN_IDS: "1", BOT_USERNAME: "adbot", WEBHOOK_SECRET: "s" };
+const env = { DB: fakeD1(), BOT_TOKEN: TOKEN, ADMIN_IDS: "1", BOT_USERNAME: "adbot" };
 let tgMember = false;
 globalThis.fetch = async (u) => { if (String(u).includes("getChatMember")) return new Response(JSON.stringify({ ok: true, result: { status: tgMember ? "member" : "left" } })); return new Response(JSON.stringify({ ok: true })); };
 const call = async (uid, path, body = {}, startParam) => {
@@ -93,4 +94,7 @@ r = await call(40, "/api/daily"); assert.ok(r.ok); r = await call(40, "/api/dail
 r = await call(40, "/api/top"); assert.ok(r.top.length >= 4); ok("топ");
 // webhook
 r = await worker.fetch(new Request("https://x/webhook", { method: "POST", body: "{}" }), env); assert.equal(r.status, 403); ok("webhook без секрета закрыт");
+const secret = crypto.createHash("sha256").update(TOKEN + ":webhook").digest("hex");
+r = await worker.fetch(new Request("https://x/webhook", { method: "POST", headers: { "x-telegram-bot-api-secret-token": secret }, body: JSON.stringify({ message: { text: "/start ref_10", chat: { id: 5 } } }) }), env); assert.equal(r.status, 200); ok("webhook с верным секретом работает");
+r = await worker.fetch(new Request("https://x/setup"), env); assert.equal(r.status, 200); ok("/setup ставит вебхук и кнопку меню");
 console.log("\nВСЕ ТЕСТЫ ПРОЙДЕНЫ:", n);
